@@ -1,12 +1,10 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Ashen Banner, a turn-based tactics campaign: three chapters (rout, seize, defend), six player
+// classes against guard, aggro and hunter AI, terrain that changes movement and cover, exact
+// combat forecasts with counters, crits, poison and healing, XP level-ups and permadeath.
+// The game lives in game/js/ as plain static files a desktop browser loads offline, with
+// synthesized WebAudio sound and no network request. This program copies game/ and screenshots/
+// beside it to /output and writes /output/dossier.json, the summary the judge reads, with the
+// vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
