@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — a turn-based tactics campaign</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======= title screen ======= -->
+  <section id="screen-title" class="screen">
+    <div class="title-art">
+      <canvas id="title-canvas" width="1280" height="800"></canvas>
+      <div class="title-card">
+        <div class="title-kicker">A TURN-BASED TACTICS CAMPAIGN</div>
+        <h1>ASHEN&nbsp;BANNER</h1>
+        <p class="title-sub">Six companions. Three battles. Every fallen friend stays fallen.</p>
+        <div class="title-buttons">
+          <button id="btn-continue" class="btn btn-gold">Continue the campaign</button>
+          <button id="btn-chapters" class="btn">Chapter select</button>
+          <button id="btn-how" class="btn">How to play</button>
+        </div>
+        <p class="title-foot">Mouse or keyboard · Arrows/WASD move the cursor · Enter confirms · E ends the turn · R shows danger</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= chapter select ======= -->
+  <section id="screen-chapters" class="screen hidden">
+    <header class="screen-head">
+      <button class="btn btn-small" id="btn-back-title">← Title</button>
+      <h2>Choose a chapter</h2>
+      <span class="head-note" id="campaign-note"></span>
+    </header>
+    <div id="chapter-cards"></div>
+    <h3 class="roster-title">Your company — levels and losses carry between chapters</h3>
+    <div id="roster-strip"></div>
+    <div id="campaign-rules">
+      <div class="rule"><b>☠ Permadeath</b> — a fallen companion is gone for the whole campaign. If Rowan falls, the battle is lost; retrying restores the company as it stood.</div>
+      <div class="rule"><b>⚔ Forecast first</b> — every attack previews exact damage, hit, crit and the counterattack before you commit. Positioning and terrain decide fights.</div>
+      <div class="rule"><b>⚠ Danger zone</b> — press R in battle to paint every tile the enemy can reach next turn. No ambush is ever a surprise.</div>
+    </div>
+  </section>
+
+  <!-- ======= how to play ======= -->
+  <section id="screen-how" class="screen hidden">
+    <header class="screen-head">
+      <button class="btn btn-small" id="btn-back-how">← Title</button>
+      <h2>How to play</h2>
+    </header>
+    <div class="how-grid">
+      <div class="how-card"><h3>Your phase</h3><p>Click a blue unit (or Tab to cycle), then a blue tile to move. Red tiles are where it can strike. After moving, choose <b>Attack</b>, <b>Heal</b>, <b>Tonic</b> or <b>Wait</b>. Press <b>E</b> or End Turn when everyone has acted.</p></div>
+      <div class="how-card"><h3>Forecast first</h3><p>Hovering a target shows exact damage, hit and crit chances — and the counterattack you will eat. Speed 4+ higher than the foe strikes twice. Swords beat axes, axes beat lances, lances beat swords.</p></div>
+      <div class="how-card"><h3>Terrain matters</h3><p>Forests and forts grant +20 avoid; forts also mend 3 HP a turn and cure poison. Hills help archers. Rivers block everyone but flyers — hold the bridges. Press <b>R</b> to paint every tile the enemy can reach.</p></div>
+      <div class="how-card"><h3>Classes combine</h3><p>Knights wall off chokepoints, cavaliers flank, archers delete wyverns (bows deal triple might to flyers), mages melt armour, clerics keep the line alive. Venom arrows poison: 3 HP a turn until healed or fort-cured.</p></div>
+      <div class="how-card"><h3>Death is permanent</h3><p>A fallen companion is gone for the campaign; if Rowan falls, the battle is lost. Survivors gain XP, level up and grow stronger. Progress saves in your browser automatically.</p></div>
+      <div class="how-card"><h3>Objectives</h3><p><b>Rout</b> — defeat every enemy. <b>Seize</b> — Rowan ends his move on the gate. <b>Defend</b> — hold the fort until the turn limit, or rout the attackers. Watch for reinforcements.</p></div>
+    </div>
+  </section>
+
+  <!-- ======= battle ======= -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="battle-head">
+      <div class="head-left">
+        <span class="game-name">ASHEN BANNER</span>
+        <span id="chapter-label"></span>
+      </div>
+      <div id="objective-label"></div>
+      <div class="head-right">
+        <span id="turn-pill"></span>
+        <button class="btn btn-small" id="btn-danger" title="Toggle enemy threat range (R)">⚠ Danger</button>
+        <button class="btn btn-small" id="btn-mute" title="Mute (M)">♪ Sound</button>
+        <button class="btn btn-small btn-gold" id="btn-end" title="End turn (E)">End Turn ▶</button>
+        <button class="btn btn-small" id="btn-quit">Menu</button>
+      </div>
+    </header>
+    <div id="battle-main">
+      <div id="board-wrap">
+        <canvas id="board" width="812" height="580"></canvas>
+        <div id="phase-banner" class="hidden"><span id="phase-banner-text"></span></div>
+        <div id="action-menu" class="hidden"></div>
+        <div id="levelup-card" class="hidden"></div>
+        <div id="result-card" class="hidden"></div>
+      </div>
+      <aside id="side-panel">
+        <div id="unit-card"></div>
+        <div id="forecast-card"></div>
+        <div id="turn-order"></div>
+        <div id="battle-log"></div>
+      </aside>
+    </div>
+    <div id="terrain-legend">
+      <span><i class="chip" style="background:#35703c"></i>Forest +20 avoid</span>
+      <span><i class="chip" style="background:#97a862"></i>Hill +15 avoid · archers +10 hit</span>
+      <span><i class="chip" style="background:#9aa0a8"></i>Fort +20 avoid · heals 3 · cures poison</span>
+      <span><i class="chip" style="background:#3d7fb8"></i>River blocks all but flyers</span>
+      <span><i class="chip" style="background:#a67c4e"></i>Bridge</span>
+      <span><i class="chip" style="background:#d9a441"></i>Gate — Rowan seizes</span>
+      <span><i class="chip" style="background:#7d838d"></i>Peak impassable</span>
+    </div>
+    <footer id="battle-foot">
+      <span>Click unit → blue tile moves · red tile = strike range</span>
+      <span><b>Tab</b> next unit</span><span><b>R</b> danger zone</span><span><b>E</b> end turn</span>
+      <span><b>Esc</b> cancel</span><span><b>Arrows/WASD + Enter</b> keyboard play</span>
+    </footer>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
